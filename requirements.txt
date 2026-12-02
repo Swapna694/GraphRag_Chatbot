@@ -1,0 +1,7 @@
+neo4j
+google-genai
+sentence-transformers
+python-dotenv
+pypdf
+streamlit
+truststore

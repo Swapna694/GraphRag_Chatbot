@@ -1,0 +1,4 @@
+Asha lives in Bengaluru and works at TechNova as a data engineer.
+She is friends with Ravi, who also works at TechNova. TechNova builds
+graph-based recommendation tools and was founded by Karan in Mumbai.
+Karan previously worked with Meera at DataWorks.
