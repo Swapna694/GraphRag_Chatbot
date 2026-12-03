@@ -1,0 +1,86 @@
+[
+  {
+    "question": "Who is the CEO of NovaGrid?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.043828600028064,
+    "missing": []
+  },
+  {
+    "question": "In which research lab did Ananya Das work before?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.8746827999711968,
+    "missing": []
+  },
+  {
+    "question": "Who leads the GraphPulse team?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.9195643999846652,
+    "missing": []
+  },
+  {
+    "question": "Which customer uses GraphPulse to detect fraud?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.9214297999860719,
+    "missing": []
+  },
+  {
+    "question": "Who manages the relationship with Meridian Bank?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.9228923000046052,
+    "missing": []
+  },
+  {
+    "question": "Which firm led the 2021 funding round?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.8676705000107177,
+    "missing": []
+  },
+  {
+    "question": "Who will lead the Hyderabad team while Kavita Reddy is on leave?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.6378661000053398,
+    "missing": []
+  },
+  {
+    "question": "Which database does the product used by Sunrise Retail run on?",
+    "vector_recall": 0.6666666666666666,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.8182685000356287,
+    "missing": []
+  },
+  {
+    "question": "Who does Neha Kapoor's manager report to?",
+    "vector_recall": 0.6666666666666666,
+    "graph_recall": 1.0,
+    "retrieval_s": 0.8180269000004046,
+    "missing": []
+  },
+  {
+    "question": "Where is the investor that led the 2021 funding based?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.8420460999477655,
+    "missing": []
+  },
+  {
+    "question": "How are Vikram Shah and Ananya Das connected?",
+    "vector_recall": 0.6666666666666666,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.1258164000464603,
+    "missing": []
+  },
+  {
+    "question": "How is Cortex Labs connected to NovaGrid?",
+    "vector_recall": 1.0,
+    "graph_recall": 1.0,
+    "retrieval_s": 1.1272201999672689,
+    "missing": []
+  }
+]

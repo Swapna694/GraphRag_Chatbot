@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Who is the CEO of NovaGrid?",
+    "evidence": ["Priya Menon"],
+    "answer_any": ["Priya Menon"]
+  },
+  {
+    "question": "In which research lab did Ananya Das work before?",
+    "evidence": ["Ananya Das", "Cortex Labs"],
+    "answer_any": ["Cortex Labs"]
+  },
+  {
+    "question": "Who leads the GraphPulse team?",
+    "evidence": ["Vikram Shah", "GraphPulse"],
+    "answer_any": ["Vikram Shah"]
+  },
+  {
+    "question": "Which customer uses GraphPulse to detect fraud?",
+    "evidence": ["Meridian Bank", "GraphPulse"],
+    "answer_any": ["Meridian Bank"]
+  },
+  {
+    "question": "Who manages the relationship with Meridian Bank?",
+    "evidence": ["Rahul Khanna", "Meridian Bank"],
+    "answer_any": ["Rahul Khanna"]
+  },
+  {
+    "question": "Which firm led the 2021 funding round?",
+    "evidence": ["Blue Horizon Ventures"],
+    "answer_any": ["Blue Horizon Ventures"]
+  },
+  {
+    "question": "Who will lead the Hyderabad team while Kavita Reddy is on leave?",
+    "evidence": ["Imran Sheikh", "Kavita Reddy"],
+    "answer_any": ["Imran Sheikh"]
+  },
+  {
+    "question": "Which database does the product used by Sunrise Retail run on?",
+    "evidence": ["Sunrise Retail", "InsightDesk", "PostgreSQL"],
+    "answer_any": ["PostgreSQL"]
+  },
+  {
+    "question": "Who does Neha Kapoor's manager report to?",
+    "evidence": ["Neha Kapoor", "Vikram Shah", "Arjun Rao"],
+    "answer_any": ["Arjun Rao"]
+  },
+  {
+    "question": "Where is the investor that led the 2021 funding based?",
+    "evidence": ["Blue Horizon Ventures", "Singapore"],
+    "answer_any": ["Singapore"]
+  },
+  {
+    "question": "How are Vikram Shah and Ananya Das connected?",
+    "evidence": ["Vikram Shah", "Ananya Das", "Arjun Rao"],
+    "answer_any": ["Arjun Rao", "Project Atlas"]
+  },
+  {
+    "question": "How is Cortex Labs connected to NovaGrid?",
+    "evidence": ["Cortex Labs", "Ananya Das"],
+    "answer_any": ["partner", "Ananya Das"]
+  }
+]
