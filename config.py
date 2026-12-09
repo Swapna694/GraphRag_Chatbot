@@ -19,7 +19,20 @@ driver = GraphDatabase.driver(
 embedder = SentenceTransformer("all-MiniLM-L6-v2")   # free, local, 384 dims
 gclient = genai.Client()                             # reads GOOGLE_API_KEY
 
+def llm_stream(prompt, system=None):
+    """Yields Gemini's reply in small pieces as they arrive."""
+    cfg = types.GenerateContentConfig(system_instruction=system)
+    try:
+        for chunk in gclient.models.generate_content_stream(
+                model=LLM_MODEL, contents=prompt, config=cfg):
+            if chunk.text:
+                yield chunk.text
+    except Exception as e:
+        yield f"\n\n⚠️ Gemini error: {str(e)[:200]}"
+
+
 def llm(prompt, json_mode=False, system=None):
+    """Normal call: waits for the full reply. Used for entity extraction and question rewriting."""
     cfg = types.GenerateContentConfig(
         system_instruction=system,
         response_mime_type="application/json" if json_mode else None,
@@ -31,7 +44,7 @@ def llm(prompt, json_mode=False, system=None):
         except Exception as e:
             msg = str(e)
             if "404" in msg or "NOT_FOUND" in msg or "API key" in msg:
-                raise RuntimeError(f"Fix this, don't retry: {msg}")  # stop immediately
+                raise RuntimeError(f"Fix this, don't retry: {msg}")
             print("LLM error, retrying in 15s:", msg[:200])
             time.sleep(15)   # fine for 429 rate limits
     raise RuntimeError("LLM failed 3 times")

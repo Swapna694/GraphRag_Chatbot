@@ -5,9 +5,7 @@ from config import driver, embedder, llm, DB
 driver.execute_query("""
 CREATE VECTOR INDEX chunk_embeddings IF NOT EXISTS
 FOR (c:Chunk) ON (c.embedding)
-OPTIONS {indexConfig: {`vector.dimensions`: 384,
-                       `vector.similarity_function`: 'cosine'}}
-""", database_=DB)
+OPTIONS { indexConfig: {`vector.dimensions`: 384,`vector.similarity_function`: 'cosine'}}""", database_=DB)
 
 def load_text(path):
     if path.lower().endswith(".pdf"):

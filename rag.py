@@ -6,8 +6,7 @@ import re
 import time
 import logging
 import numpy as np
-from config import driver, embedder, llm, DB
-
+from config import driver, embedder, llm, llm_stream, DB
 logging.getLogger("neo4j.notifications").setLevel(logging.ERROR)  # hide deprecation noise
 
 # ---------- Queries ----------
@@ -194,3 +193,38 @@ def answer(question, history, k, top_facts):
     tm["total"] = time.perf_counter() - t0
     return {"reply": reply, "query": q, "chunks": chunks,
             "facts": facts, "names": names, "timings": tm}
+
+
+def prepare(question, history, k, top_facts):
+    """Everything before Gemini: rewrite, retrieval, and building the context."""
+    tm = {}
+    t0 = time.perf_counter()
+
+    s = time.perf_counter()
+    q = standalone_question(question, history)
+    tm["rewrite"] = time.perf_counter() - s
+
+    chunks, facts, names = retrieve(q, k, top_facts, tm)
+
+    context = "TEXT:\n" + "\n\n".join(c["text"] for c in chunks)
+    context += "\n\nGRAPH FACTS:\n" + "\n".join(
+        f"{s_} -{t_}-> {o_}" for s_, t_, o_ in facts)
+    return {"query": q, "context": context, "chunks": chunks,
+            "facts": facts, "names": names, "timings": tm, "t0": t0}
+
+
+def stream_reply(info):
+    """Yields the answer piece by piece, and records timings in info['timings']."""
+    tm = info["timings"]
+    s = time.perf_counter()
+    first = True
+    for piece in llm_stream(
+            f"Context:\n{info['context']}\n\nQuestion: {info['query']}",
+            system=SYSTEM_PROMPT):
+        if first:
+            tm["first_token"] = time.perf_counter() - info["t0"]   # time to first word
+            first = False
+        yield piece
+    tm["llm"] = time.perf_counter() - s
+    tm["total"] = time.perf_counter() - info["t0"]
+    tm.setdefault("first_token", tm["total"])
